@@ -1,182 +1,151 @@
-body{
+* {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
 	background-color: #efeadc;
+	margin: 0;
+	padding: 16px 16px 90px 16px; /* extra plats längst ner så fasta menyn inte täcker innehållet */
+	font-size: 18px;
+	line-height: 1.5;
+	overflow-x: hidden;
 }
 
+a {
+	margin: 10px 20px 10px 0;
+	color: #ff0000;
+	font-family: Cinzel, serif;
+	display: inline-block;
+	overflow-wrap: anywhere;
+}
+a:hover { color: #000000; }
 
-a{
-	margin:20px;
-	color:#ff0000;
-	font-family: Cinzel;
-	
-}
-a:hover{color:#000000;}
-p1{
-	font-family: Garamond;
-}
-h1{
-	color:#580000;
-	font-family:Cinzel;
-}
-
-h2{
-	color:#580000;
-	font-family:Cinzel;
-	margin:23px;
-	font-size:32px;
-}
-h3{
-	color:#1e104b;
+p1 {
+	display: block;
+	font-family: Garamond, "EB Garamond", Georgia, serif;
+	white-space: pre-line; /* behåller radbrytningar och numrerade listor */
+	overflow-wrap: break-word;
 }
 
-p2{
-	color:#696c70;
+h1 {
+	color: #580000;
+	font-family: Cinzel, serif;
+	font-size: clamp(1.6rem, 6vw, 2.4rem);
+	line-height: 1.2;
+	overflow-wrap: break-word;
+}
+
+h2 {
+	color: #580000;
+	font-family: Cinzel, serif;
+	margin: 16px 0;
+	font-size: clamp(1.5rem, 6vw, 2rem);
+}
+
+h3 {
+	color: #1e104b;
+	font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+}
+
+h6 {
+	font-size: 1rem;
+	margin: 0 0 10px 0;
+}
+
+p2 {
+	color: #696c70;
 	font-size: 17px;
 	font-weight: bold;
-	
+	padding: 4px 8px;
+	display: inline-block;
+}
+p2:hover {
+	color: #ffffff;
+	background-color: #580000;
 }
 
-p5{
-	text-align:center;
-	padding-left:11%;
-	padding-right:11%;
-}
-p2:hover{
-	color:#ffffff;
-	background-color:#580000;
-	font-size:125%;
-
+p5 {
+	display: block;
+	text-align: center;
+	padding-left: 11%;
+	padding-right: 11%;
 }
 
-img{
-	margin:5px;
+/* Bilder skalas alltid ner till skärmens bredd */
+img {
+	margin: 5px;
+	max-width: calc(100% - 10px);
+	height: auto;
 }
+img:hover { transform: scaleX(-1); }
 
-img:hover{
-	transform: scaleX(-1);
-}
-
-.ceimg1 {
-	display: flex;
-	justify-content: center;
-}
-
-.ceimg2 {
-	display: flex;
-	justify-content: center;
-}
+/* Galleri: bilderna lägger sig under varandra när det är trångt */
+.ceimg1,
+.ceimg2,
 .ceimg3 {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 }
 
+/* Fast meny längst ner */
 .row {
-  display: flex;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  justify-content: space-between;
-  color:#696c70;
+	display: flex;
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+	background-color: #efeadc;
+	border-top: 1px solid #d6cfba;
+	color: #696c70;
+	z-index: 10;
+}
+.row a {
+	margin: 0;
+	display: block;
 }
 
-.row > p {
-  flex: 1;
-}
-
+.row > p { flex: 1; }
 p.b { text-align: right; }
 p.a { text-align: left; }
 
-
-/* Mobile devices */
+/* Mobil */
 @media screen and (max-width: 768px) {
-  body{
-	background-color: #efeadc;
-}
-a{
-	margin:20px;
-	color:#ff0000;
-	font-family: Cinzel;
-	
-}
-a:hover{color:#000000;}
-p1{
-	font-family: Garamond;
-}
-h1{
-	color:#580000;
-	font-family:Cinzel;
-	font-size:200%;
-}
+	body {
+		font-size: 17px;
+		padding: 14px 14px 80px 14px;
+	}
 
-h2{
-	color:#580000;
-	font-family:Cinzel;
-	margin:23px;
-	font-size:64px;
-}
-h3{
-	color:#1e104b;
-	font-size:200%;
-}
+	a { margin-right: 12px; }
 
-p2{
-	color:#696c70;
-	font-size: 34px;
-	font-weight: bold;
-	
-}
+	/* Stor tryckyta för knapparna i menyn */
+	p2 {
+		font-size: 16px;
+		padding: 8px 10px;
+	}
 
-p5{
-	text-align:center;
-	padding-left:11%;
-	padding-right:11%;
-	font-size:200%;
-}
-p2:hover{
-	color:#ffffff;
-	background-color:#580000;
-	font-size:250%;
+	/* Bilderna fyller bredden på telefonen */
+	img {
+		display: block;
+		margin: 10px auto;
+	}
 
-}
+	.ceimg1,
+	.ceimg2,
+	.ceimg3 {
+		flex-direction: column;
+		align-items: center;
+	}
 
-img{
-	margin:5px;
-}
-
-img:hover{
-	transform: scaleX(-1);
-}
-
-.ceimg1 {
-	display: flex;
-	justify-content: center;
-}
-
-.ceimg2 {
-	display: flex;
-	justify-content: center;
-}
-.ceimg3 {
-	display: flex;
-	justify-content: center;
-}
-
-.row {
-  display: flex;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  justify-content: space-between;
-  color:#696c70;
-}
-
-.row > p {
-  flex: 1;
-}
-
-p.b { text-align: right; 
-	font-size:200%;}
-p.a { text-align: left; 
-	font-size:200%;}
+	/* hover finns inte på touch, så ingen förstoring */
+	p2:hover { font-size: inherit; }
 }
