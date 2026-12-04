@@ -4,6 +4,8 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
+	max-width: 100%;
+	overflow-x: hidden;
 }
 
 body {
@@ -32,6 +34,7 @@ p1 {
 }
 
 h1 {
+	hyphens: auto;
 	color: #580000;
 	font-family: Cinzel, serif;
 	font-size: clamp(1.6rem, 6vw, 2.4rem);
@@ -58,9 +61,9 @@ h6 {
 
 p2 {
 	color: #696c70;
-	font-size: 17px;
+	font-size: 16px;
 	font-weight: bold;
-	padding: 4px 8px;
+	padding: 8px 10px; /* stor tryckyta, gäller alla skärmar */
 	display: inline-block;
 }
 p2:hover {
@@ -127,12 +130,6 @@ p.a { text-align: left; }
 
 	a { margin-right: 12px; }
 
-	/* Stor tryckyta för knapparna i menyn */
-	p2 {
-		font-size: 16px;
-		padding: 8px 10px;
-	}
-
 	/* Bilderna fyller bredden på telefonen */
 	img {
 		display: block;
@@ -145,7 +142,4 @@ p.a { text-align: left; }
 		flex-direction: column;
 		align-items: center;
 	}
-
-	/* hover finns inte på touch, så ingen förstoring */
-	p2:hover { font-size: inherit; }
 }
