@@ -120,6 +120,7 @@ img:hover { transform: scaleX(-1); }
 .row > p { flex: 1; }
 p.b { text-align: right; }
 p.a { text-align: left; }
+footer { text-align: center; color: #5a5d61; font-size: 14px; margin-top: 30px; }
 
 /* Mobil */
 @media screen and (max-width: 768px) {
@@ -143,3 +144,4 @@ p.a { text-align: left; }
 		align-items: center;
 	}
 }
+footer { text-align: center; color: #5a5d61; font-size: 14px; margin-top: 30px; }
